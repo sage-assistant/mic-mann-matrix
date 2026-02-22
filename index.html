@@ -23,8 +23,6 @@
       --red-soft: rgba(255,23,68,0.1);
       --amber: #ffab00;
       --amber-soft: rgba(255,171,0,0.1);
-      --blue: #448aff;
-      --blue-soft: rgba(68,138,255,0.1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -39,7 +37,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* CRT Scanlines */
     body::after {
       content: '';
       position: fixed;
@@ -59,7 +56,6 @@
       transition: opacity 0.8s, visibility 0.8s;
     }
     .splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-
     .splash-icon {
       font-size: 1rem; color: var(--red-pill);
       font-family: 'Orbitron', sans-serif; font-weight: 700;
@@ -68,58 +64,37 @@
       border: 2px solid var(--red-pill); padding: 0.6rem 1.5rem; border-radius: 4px;
     }
     @keyframes pulse-text { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-
     .splash h1 {
       font-family: 'Orbitron', sans-serif;
       font-size: clamp(1.3rem, 4vw, 2.5rem);
       color: var(--green); margin-bottom: 1.5rem;
-      text-shadow: 0 0 30px var(--green-glow);
-      letter-spacing: 0.08em;
+      text-shadow: 0 0 30px var(--green-glow); letter-spacing: 0.08em;
     }
-    .splash-subject {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: clamp(0.8rem, 2.5vw, 1.1rem);
-      color: var(--text-dim); margin-bottom: 0.75rem;
-    }
-    .splash-warning {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.8rem; color: var(--red-pill);
-      max-width: 520px; margin-bottom: 3rem; line-height: 1.9;
-    }
+    .splash-subject { font-family: 'Share Tech Mono', monospace; font-size: clamp(0.8rem, 2.5vw, 1.1rem); color: var(--text-dim); margin-bottom: 0.75rem; }
+    .splash-warning { font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; color: var(--red-pill); max-width: 540px; margin-bottom: 3rem; line-height: 1.9; }
     .red-pill-btn {
       padding: 1.25rem 3rem; background: transparent;
       border: 2px solid var(--red-pill); border-radius: 4px;
       color: var(--red-pill); font-family: 'Orbitron', sans-serif;
       font-size: 0.85rem; font-weight: 600; cursor: pointer;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      transition: all 0.3s; position: relative;
+      letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s;
     }
     .red-pill-btn:hover { background: var(--red-pill); color: #000; box-shadow: 0 0 40px rgba(255,23,68,0.4); }
     .splash-disclaimer {
       position: absolute; bottom: 2rem;
       font-family: 'Share Tech Mono', monospace;
-      font-size: 0.55rem; color: var(--text-dim); opacity: 0.35; max-width: 520px;
+      font-size: 0.55rem; color: var(--text-dim); opacity: 0.35; max-width: 540px;
     }
 
     /* ===== OVERLAYS ===== */
-    .spoon-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 99999;
-      display: none; align-items: center; justify-content: center;
-      text-align: center; flex-direction: column; gap: 1rem;
-    }
+    .spoon-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 99999; display: none; align-items: center; justify-content: center; text-align: center; flex-direction: column; gap: 1rem; }
     .spoon-overlay.active { display: flex; }
-    .spoon-text {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.5rem, 5vw, 3rem);
-      color: var(--green); text-shadow: 0 0 40px var(--green-glow);
-      animation: fadeUp 0.5s ease-out;
-    }
-
+    .spoon-text { font-family: 'Orbitron', sans-serif; font-size: clamp(1.2rem, 4vw, 2.5rem); color: var(--green); text-shadow: 0 0 40px var(--green-glow); animation: fadeUp 0.5s ease-out; }
     .konami-overlay { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center; text-align: center; }
     .konami-overlay.active { display: flex; }
     .konami-overlay canvas { position: absolute; inset: 0; }
-    .konami-text { position: relative; z-index: 2; font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 6vw, 4rem); font-weight: 900; color: var(--green); text-shadow: 0 0 60px var(--green-glow); }
-    .konami-sub { position: relative; z-index: 2; font-family: 'Share Tech Mono', monospace; font-size: 1rem; color: var(--green-dim); margin-top: 1rem; }
+    .konami-text { position: relative; z-index: 2; font-family: 'Orbitron', sans-serif; font-size: clamp(1.5rem, 5vw, 3.5rem); font-weight: 900; color: var(--green); text-shadow: 0 0 60px var(--green-glow); }
+    .konami-sub { position: relative; z-index: 2; font-family: 'Share Tech Mono', monospace; font-size: 0.9rem; color: var(--green-dim); margin-top: 1rem; max-width: 500px; line-height: 1.8; }
     .konami-close { position: relative; z-index: 2; margin-top: 2rem; padding: 0.75rem 2rem; background: transparent; border: 1px solid var(--green); border-radius: 4px; color: var(--green); font-family: 'Orbitron', sans-serif; font-size: 0.7rem; cursor: pointer; letter-spacing: 0.15em; }
 
     /* ===== MAIN ===== */
@@ -131,7 +106,7 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 9998;
       padding: 0.4rem 2rem; background: rgba(255,23,68,0.12);
       border-bottom: 1px solid rgba(255,23,68,0.25);
-      font-family: 'Share Tech Mono', monospace; font-size: 0.6rem;
+      font-family: 'Share Tech Mono', monospace; font-size: 0.55rem;
       color: var(--red-pill); text-align: center;
       letter-spacing: 0.2em; text-transform: uppercase;
       opacity: 0; transform: translateY(-100%); transition: all 0.5s;
@@ -157,39 +132,11 @@
       justify-content: center; align-items: center; text-align: center;
       padding: 8rem 2rem 4rem; position: relative;
     }
-    .hero-glow {
-      position: absolute; top: 30%; left: 50%; transform: translateX(-50%);
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%);
-      filter: blur(100px); opacity: 0.15; pointer-events: none;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      padding: 0.5rem 1.5rem; background: var(--green-soft);
-      border: 1px solid var(--border); border-radius: 4px;
-      font-family: 'Share Tech Mono', monospace; font-size: 0.6rem;
-      color: var(--green); letter-spacing: 0.2em; text-transform: uppercase;
-      margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 1s ease-out 0.1s forwards;
-    }
-    .hero-title {
-      font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 10vw, 7rem);
-      font-weight: 900; color: var(--green);
-      text-shadow: 0 0 60px var(--green-glow), 0 0 120px rgba(0,255,65,0.15);
-      margin-bottom: 2rem; opacity: 0; animation: fadeUp 1s ease-out 0.3s forwards;
-      cursor: pointer; letter-spacing: -0.02em; line-height: 1;
-    }
-    .hero-subtitle {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: clamp(0.75rem, 1.8vw, 0.95rem);
-      color: var(--text-dim); max-width: 780px; line-height: 2;
-      margin-bottom: 2rem; opacity: 0; animation: fadeUp 1s ease-out 0.5s forwards;
-      min-height: 6em;
-    }
-    .hero-class {
-      font-family: 'Orbitron', sans-serif; font-size: 0.65rem;
-      letter-spacing: 0.3em; color: var(--red-pill);
-      opacity: 0; animation: fadeUp 1s ease-out 0.7s forwards;
-    }
+    .hero-glow { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, var(--green-glow) 0%, transparent 70%); filter: blur(100px); opacity: 0.15; pointer-events: none; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1.5rem; background: var(--green-soft); border: 1px solid var(--border); border-radius: 4px; font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; color: var(--green); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 1s ease-out 0.1s forwards; }
+    .hero-title { font-family: 'Orbitron', sans-serif; font-size: clamp(3rem, 10vw, 7rem); font-weight: 900; color: var(--green); text-shadow: 0 0 60px var(--green-glow), 0 0 120px rgba(0,255,65,0.15); margin-bottom: 2rem; opacity: 0; animation: fadeUp 1s ease-out 0.3s forwards; cursor: pointer; letter-spacing: -0.02em; line-height: 1; }
+    .hero-subtitle { font-family: 'Share Tech Mono', monospace; font-size: clamp(0.72rem, 1.6vw, 0.9rem); color: var(--text-dim); max-width: 800px; line-height: 2; margin-bottom: 2rem; opacity: 0; animation: fadeUp 1s ease-out 0.5s forwards; min-height: 6em; }
+    .hero-class { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; letter-spacing: 0.3em; color: var(--red-pill); opacity: 0; animation: fadeUp 1s ease-out 0.7s forwards; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
     /* ===== SECTIONS ===== */
@@ -198,11 +145,24 @@
     .section-label { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--green); margin-bottom: 1rem; display: block; }
     .section-title { font-family: 'Orbitron', sans-serif; font-size: clamp(1.4rem, 3.5vw, 2.2rem); font-weight: 700; color: var(--text); margin-bottom: 1.5rem; letter-spacing: 0.02em; }
     .section-desc { font-size: 0.95rem; color: var(--text-dim); line-height: 1.9; }
-
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== SUBJECT PROFILE ===== */
+    /* ===== ANALYST NOTES ===== */
+    .analyst-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem; color: var(--amber); line-height: 1.7;
+      padding: 0.75rem 1rem; margin-top: 1rem;
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 4px 4px 0;
+      font-style: italic;
+    }
+    .analyst-note .analyst-sig { display: block; margin-top: 0.4rem; color: var(--text-dim); font-style: normal; font-size: 0.6rem; }
+    .redacted { background: var(--text); color: var(--text); border-radius: 2px; padding: 0 4px; cursor: pointer; transition: all 0.3s; user-select: none; }
+    .redacted.revealed { background: transparent; color: var(--red-pill); }
+
+    /* ===== PROFILE ===== */
     .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 3rem; }
     .profile-item { padding: 1.5rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-family: 'Share Tech Mono', monospace; }
     .profile-item-label { font-size: 0.55rem; color: var(--green); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem; }
@@ -214,13 +174,25 @@
     .stat-value { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700; color: var(--green); text-shadow: 0 0 20px var(--green-glow); margin-bottom: 0.5rem; }
     .stat-label { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
 
-    /* ===== PSYCH PROFILE ===== */
+    /* ===== MEMO ===== */
+    .memo-box {
+      max-width: 700px; margin: 0 auto 3rem;
+      padding: 2rem 2.5rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+    .memo-header { font-size: 0.6rem; color: var(--red-pill); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .memo-field { margin-bottom: 0.5rem; font-size: 0.8rem; line-height: 1.7; }
+    .memo-field strong { color: var(--green); }
+    .memo-body { margin-top: 1rem; font-size: 0.82rem; color: var(--text-dim); line-height: 2; }
+
+    /* ===== PSYCH ===== */
     .psych-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .psych-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 900px; margin: 0 auto; }
     .psych-card { padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
-    .psych-trait { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: var(--green); letter-spacing: 0.15em; margin-bottom: 0.75rem; }
-    .psych-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; }
-    .psych-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.9; }
+    .psych-trait { font-family: 'Orbitron', sans-serif; font-size: 0.65rem; color: var(--green); letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+    .psych-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .psych-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.9; }
     .psych-bar-container { margin-top: 1rem; }
     .psych-bar-label { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; color: var(--text-dim); margin-bottom: 0.3rem; display: flex; justify-content: space-between; }
     .psych-bar-bg { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
@@ -233,40 +205,34 @@
     .ability-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--green), transparent); opacity: 0; transition: opacity 0.3s; }
     .ability-card:hover::before { opacity: 1; }
     .ability-code { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; color: var(--green); letter-spacing: 0.2em; margin-bottom: 1rem; }
-    .ability-name { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
-    .ability-evidence { font-size: 0.8rem; color: var(--green-dim); margin-bottom: 0.75rem; font-weight: 500; }
+    .ability-name { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .ability-evidence { font-size: 0.78rem; color: var(--green-dim); margin-bottom: 0.75rem; font-weight: 500; }
     .ability-desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.9; }
 
-    /* ===== DEEP PATTERN ANALYSIS ===== */
-    .pattern-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .pattern-card {
-      max-width: 800px; margin: 0 auto 2.5rem;
-      padding: 2.5rem; background: var(--bg);
-      border: 1px solid var(--border); border-radius: 8px;
-    }
-    .pattern-number { font-family: 'Orbitron', sans-serif; font-size: 3rem; font-weight: 900; color: var(--green); opacity: 0.15; margin-bottom: -1.5rem; }
-    .pattern-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; position: relative; }
-    .pattern-body { font-size: 0.88rem; color: var(--text-dim); line-height: 2; }
+    /* ===== PATTERNS ===== */
+    .pattern-card { max-width: 800px; margin: 0 auto 2.5rem; padding: 2.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+    .pattern-number { font-family: 'Orbitron', sans-serif; font-size: 3rem; font-weight: 900; color: var(--green); opacity: 0.12; margin-bottom: -1.5rem; }
+    .pattern-title { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; position: relative; }
+    .pattern-body { font-size: 0.85rem; color: var(--text-dim); line-height: 2; }
     .pattern-body strong { color: var(--text); font-weight: 500; }
-    .pattern-evidence { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; color: var(--green); margin-top: 1rem; padding: 0.75rem 1rem; background: var(--green-soft); border-radius: 4px; line-height: 1.7; }
+    .pattern-evidence { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--green); margin-top: 1rem; padding: 0.75rem 1rem; background: var(--green-soft); border-radius: 4px; line-height: 1.7; }
 
     /* ===== TERMINAL ===== */
-    .terminal-section { }
     .terminal-box { max-width: 700px; margin: 0 auto; background: #000; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
     .terminal-header { padding: 0.75rem 1.25rem; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.5rem; }
     .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
     .terminal-dot.r { background: #ff5f56; } .terminal-dot.y { background: #ffbd2e; } .terminal-dot.g { background: #27c93f; }
     .terminal-header-text { font-family: 'Share Tech Mono', monospace; font-size: 0.65rem; color: var(--text-dim); margin-left: 0.5rem; }
-    .terminal-body { padding: 1.5rem; font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; min-height: 350px; max-height: 450px; overflow-y: auto; }
-    .terminal-line { margin-bottom: 0.4rem; line-height: 1.6; }
+    .terminal-body { padding: 1.5rem; font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; min-height: 400px; max-height: 500px; overflow-y: auto; }
+    .terminal-line { margin-bottom: 0.35rem; line-height: 1.6; }
     .terminal-line .prompt { color: var(--green); } .terminal-line .output { color: var(--text-dim); }
     .terminal-line .warning { color: var(--amber); } .terminal-line .error { color: var(--red-pill); }
     .terminal-line .success { color: var(--green); }
     .terminal-input-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
     .terminal-input-row .prompt { color: var(--green); white-space: nowrap; }
-    .terminal-input { flex: 1; background: transparent; border: none; color: var(--green); font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; outline: none; caret-color: var(--green); }
+    .terminal-input { flex: 1; background: transparent; border: none; color: var(--green); font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; outline: none; caret-color: var(--green); }
 
-    /* ===== THREAT DASHBOARD ===== */
+    /* ===== THREAT ===== */
     .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
     .threat-meter { padding: 1.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; text-align: center; }
     .threat-meter-label { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; color: var(--text-dim); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
@@ -280,7 +246,7 @@
     .contain-btn { display: block; margin: 0 auto; padding: 1rem 3rem; background: transparent; border: 2px solid var(--red-pill); border-radius: 4px; color: var(--red-pill); font-family: 'Orbitron', sans-serif; font-size: 0.7rem; font-weight: 600; cursor: pointer; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s; }
     .contain-btn:hover { background: var(--red-soft); }
     .contain-btn.failed { border-color: var(--text-dim); color: var(--text-dim); cursor: default; }
-    .contain-result { text-align: center; margin-top: 1.5rem; font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; color: var(--red-pill); display: none; }
+    .contain-result { text-align: center; margin-top: 1.5rem; font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; color: var(--red-pill); display: none; line-height: 1.8; }
     .contain-result.visible { display: block; animation: fadeUp 0.5s ease-out; }
 
     /* ===== TRANSMISSIONS ===== */
@@ -288,8 +254,8 @@
     .transmission { max-width: 800px; margin: 0 auto 2rem; padding: 2rem 2.5rem; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; }
     .transmission-header { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; color: var(--green); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
     .transmission-header::before { content: '[DECODED]'; padding: 0.15rem 0.5rem; background: var(--green-soft); border: 1px solid var(--border); border-radius: 3px; }
-    .transmission-quote { font-size: 1.1rem; font-weight: 500; color: var(--text); margin-bottom: 1rem; line-height: 1.8; font-style: italic; }
-    .transmission-decode { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--amber); line-height: 1.8; padding: 1rem; background: var(--amber-soft); border-radius: 4px; }
+    .transmission-quote { font-size: 1.05rem; font-weight: 500; color: var(--text); margin-bottom: 1rem; line-height: 1.8; font-style: italic; }
+    .transmission-decode { font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; color: var(--amber); line-height: 1.8; padding: 1rem; background: var(--amber-soft); border-radius: 4px; }
 
     /* ===== TIMELINE ===== */
     .timeline { position: relative; max-width: 700px; margin: 0 auto; padding-left: 3rem; }
@@ -299,14 +265,18 @@
     .timeline-op { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; color: var(--green); letter-spacing: 0.2em; margin-bottom: 0.5rem; }
     .timeline-title { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
     .timeline-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.9; }
-    .timeline-detail { font-family: 'Share Tech Mono', monospace; font-size: 0.7rem; color: var(--green); margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: var(--green-soft); border-radius: 4px; }
+    .timeline-detail { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; color: var(--green); margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: var(--green-soft); border-radius: 4px; }
 
-    /* ===== CONNECTIONS MAP ===== */
-    .connections-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
-    .connection-card { padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; text-align: center; }
-    .connection-entity { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .connection-type { font-family: 'Share Tech Mono', monospace; font-size: 0.55rem; color: var(--green); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .connection-desc { font-size: 0.75rem; color: var(--text-dim); line-height: 1.7; }
+    /* ===== RISK CALC ===== */
+    .risk-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+    .risk-card { padding: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; text-align: center; }
+    .risk-scenario { font-family: 'Share Tech Mono', monospace; font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .risk-level { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .risk-level.extreme { color: var(--red-pill); }
+    .risk-level.high { color: var(--amber); }
+    .risk-level.certain { color: var(--green); }
+    .risk-desc { font-size: 0.75rem; color: var(--text-dim); line-height: 1.7; }
 
     /* ===== FOOTER ===== */
     .site-footer { padding: 6rem 2rem; text-align: center; border-top: 1px solid var(--border); }
@@ -317,9 +287,8 @@
     @keyframes glitch { 0% { transform: translate(0); filter: hue-rotate(0); } 20% { transform: translate(-3px, 3px); filter: hue-rotate(90deg); } 40% { transform: translate(3px, -3px); filter: hue-rotate(180deg); } 60% { transform: translate(-2px, -2px); filter: hue-rotate(270deg); } 80% { transform: translate(2px, 2px); filter: hue-rotate(360deg); } 100% { transform: translate(0); filter: hue-rotate(0); } }
 
     @media (max-width: 768px) {
-      .profile-grid, .abilities-grid, .dashboard-grid, .psych-grid { grid-template-columns: 1fr; }
+      .profile-grid, .abilities-grid, .dashboard-grid, .psych-grid, .risk-grid { grid-template-columns: 1fr; }
       .stat-row { grid-template-columns: repeat(2, 1fr); }
-      .connections-grid { grid-template-columns: 1fr; }
       .live-tracker { display: none; }
       .timeline { padding-left: 2rem; }
       .timeline-item::before { left: -2.55rem; }
@@ -335,34 +304,37 @@
   <div class="splash-icon">CLASSIFIED</div>
   <h1>Zion Intelligence Directorate</h1>
   <p class="splash-subject">Subject: MANN, MIC // Report #ZIR-2026-MANN</p>
-  <p class="splash-subject" style="color:var(--amber);font-size:0.75rem;">Clearance Level: Omega // Psychological Profile Enclosed</p>
+  <p class="splash-subject" style="color:var(--amber);font-size:0.7rem;">WARNING: 3 analysts were reassigned after compiling this report</p>
   <p class="splash-warning">
     This document contains Level Omega intelligence including<br>
     deep psychological analysis of the subject.<br>
-    Unauthorized access will result in immediate unplugging.
+    Unauthorized access will result in immediate unplugging.<br><br>
+    Seriously. The last guy who opened this without clearance<br>
+    now lives inside a metaverse and refuses to come out.
   </p>
   <button class="red-pill-btn" onclick="enterSite()">TAKE THE RED PILL</button>
-  <p class="splash-disclaimer">By proceeding, you acknowledge that reality as you know it may be permanently altered. Zion Intelligence accepts no liability for existential crises, sudden awareness of the simulation, or an overwhelming urge to build your own metaverse.</p>
+  <p class="splash-disclaimer">By proceeding, you acknowledge that reality as you know it may be permanently altered. Zion Intelligence accepts no liability for existential crises, sudden career changes into Web3, involuntary purchases of virtual real estate, or an overwhelming urge to #futureproofAfrica. Side effects may include exponential thinking, abundance mindset, and an inexplicable desire to attend summits in Sandton.</p>
 </div>
 
 <!-- OVERLAYS -->
 <div class="spoon-overlay" id="spoonOverlay">
   <div class="spoon-text">THERE IS NO SPOON</div>
   <div class="spoon-text" style="font-size:clamp(1rem,3vw,1.8rem);color:var(--amber);margin-top:0.5rem;">THERE IS ONLY MIC MANN</div>
+  <div class="spoon-text" style="font-size:clamp(0.7rem,2vw,1rem);color:var(--text-dim);margin-top:0.5rem;">AND HE PROBABLY ALREADY BUILT A VIRTUAL SPOON</div>
 </div>
 <div class="konami-overlay" id="konamiOverlay">
   <canvas id="konami-rain"></canvas>
   <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
     <div class="konami-text">FREE YOUR MIND</div>
-    <div class="konami-sub">Mic Mann has liberated your consciousness</div>
+    <div class="konami-sub">Mic Mann has liberated your consciousness. Your brain is now running UBU V3. This is not reversible. Your thoughts are now gasless transactions on the Ethereum blockchain. Welcome home.</div>
     <button class="konami-close" onclick="closeKonami()">RETURN TO THE MATRIX</button>
   </div>
 </div>
 
 <!-- UI -->
-<div class="class-bar" id="classBar">BEYOND TOP SECRET // ZION INTELLIGENCE // EYES ONLY // PSYCH PROFILE ENCLOSED // ZIR-2026-MANN</div>
+<div class="class-bar" id="classBar">BEYOND TOP SECRET // ZION INTELLIGENCE // EYES ONLY // 3 ANALYSTS REASSIGNED // BUDGET OVERRUN 400% // SEND HELP</div>
 <div class="live-tracker" id="liveTracker">
-  <div class="live-tracker-label">Minds Reprogrammed</div>
+  <div class="live-tracker-label">Realities He's Created While You Read This</div>
   <div class="live-tracker-value" id="realityCount">0</div>
 </div>
 
@@ -372,10 +344,29 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-glow"></div>
-    <div class="hero-badge">Zion Intelligence Report #ZIR-2026-MANN // Deep Profile</div>
+    <div class="hero-badge">Zion Intelligence Report #ZIR-2026-MANN // Budget: Exhausted</div>
     <h1 class="hero-title display" id="heroTitle" onclick="heroClick()">HE IS THE ONE</h1>
     <p class="hero-subtitle" id="heroSubtitle"></p>
-    <div class="hero-class">CLASSIFICATION: BEYOND TOP SECRET // PSYCHOLOGICAL PROFILE ENCLOSED</div>
+    <div class="hero-class">CLASSIFICATION: BEYOND TOP SECRET // ANALYST THERAPY BUDGET: EXCEEDED</div>
+  </section>
+
+  <!-- INTERNAL MEMO -->
+  <section class="container">
+    <div class="memo-box reveal">
+      <div class="memo-header">INTERNAL MEMO // FOR ZION EYES ONLY // DO NOT FORWARD TO SUBJECT</div>
+      <div class="memo-field"><strong>FROM:</strong> Agent Smith, Lead Analyst (Sector 7G)</div>
+      <div class="memo-field"><strong>TO:</strong> Zion Intelligence Council</div>
+      <div class="memo-field"><strong>RE:</strong> Request for Immediate Transfer and/or Early Retirement</div>
+      <div class="memo-body">
+        Council Members,<br><br>
+        I am formally requesting reassignment from the Mann surveillance detail. After 18 months of monitoring Subject Mic Mann, I have developed what our staff psychologist calls "acute ontological fatigue," which is apparently what happens when you spend a year and a half watching a man casually build realities faster than you can document them.<br><br>
+        Last Tuesday, I was filing my report on his metaverse activities when I realized he had already launched two new games, partnered with a university, and rebranded his entire platform in the time it took me to write a single paragraph. My junior analyst, Agent Chen, has started referring to Mann as "the final boss" and I no longer have the authority to correct her because she might be right.<br><br>
+        I also need to disclose that during the investigation I accidentally bought 12 plots of virtual land in Ubuntuland. I don't know how it happened. I was trying to screenshot his platform for evidence and somehow ended up in a checkout flow. I now own virtual real estate in a reality created by the man I am supposed to be containing. My mortgage is in $UBUNTU tokens.<br><br>
+        Please advise.<br><br>
+        Agent Smith<br>
+        <span style="color:var(--red-pill);font-size:0.7rem;">P.S. Agent Rodriguez attended one of his SingularityU talks for recon purposes and has since resigned to "pursue exponential opportunities." We are losing people.</span>
+      </div>
+    </div>
   </section>
 
   <!-- SUBJECT PROFILE -->
@@ -383,39 +374,42 @@
     <div class="section-header reveal">
       <span class="section-label">Evidence File Alpha // Identity</span>
       <h2 class="section-title">Subject Profile</h2>
-      <p class="section-desc">Compiled from field operatives embedded across multiple realities, cross-referenced with 25 years of surveillance data, public transmissions, and deep behavioral analysis.</p>
+      <p class="section-desc">Compiled from field operatives embedded across multiple realities. Two of whom have not reported back. We assume they are fine. We assume they are not living inside UBU.</p>
     </div>
 
     <div class="profile-grid reveal">
       <div class="profile-item">
         <div class="profile-item-label">Designation</div>
         <div class="profile-item-value">MANN, MIC</div>
-        <div class="profile-item-note">Self-identifies as: storyteller, futurist, entrepreneur. True designation: reality architect.</div>
+        <div class="profile-item-note">Self-identifies as: storyteller, futurist, entrepreneur. We have classified him as: a one-man convergence event.</div>
       </div>
       <div class="profile-item">
         <div class="profile-item-label">Base of Operations</div>
         <div class="profile-item-value">Sandton, Johannesburg, South Africa</div>
-        <div class="profile-item-note">The Matrix's primary server farm was always in Africa. Subject chose his location with surgical precision.</div>
+        <div class="profile-item-note">The Matrix's primary server farm was always in Africa. Subject chose Sandton because it has good coffee and plausible deniability.</div>
+        <div class="analyst-note">ANALYST NOTE: We spent 6 months trying to figure out why he chose Sandton specifically. Turns out his family business is there. Sometimes the answer is just the answer. We are not good at our jobs anymore. <span class="analyst-sig">— Agent Chen, Junior Analyst (requesting senior title after this assignment)</span></div>
       </div>
       <div class="profile-item">
         <div class="profile-item-label">Training Protocol</div>
         <div class="profile-item-value">AFDA: Honours in Scriptwriting, Directing, Producing Film</div>
-        <div class="profile-item-note">Most people study to get a job. Subject studied to learn how to write, direct, and produce reality itself. This was not a career choice. It was preparation.</div>
+        <div class="profile-item-note">Most people study film to make movies. Subject studied film to learn how to construct, direct, and produce reality itself. His honours thesis was essentially a weapons manual and nobody noticed because it had nice cinematography.</div>
       </div>
       <div class="profile-item">
         <div class="profile-item-label">The Mann Collective</div>
         <div class="profile-item-value">Three brothers: Mic, Shayne, and Kevin Mann</div>
-        <div class="profile-item-note">Built a family business on "personal relationships." Three brothers, one agency, Fortune 500 clients. The cover story is airtight. They call it Mann Made. We call it a cell structure.</div>
+        <div class="profile-item-note">Three brothers running one company for 25 years without killing each other. This alone should be classified as a supernatural event. They call it "a business built on personal relationships." We call it a support group for people who bend reality before breakfast.</div>
+        <div class="analyst-note">ANALYST NOTE: Kevin is the third brother. We only discovered him in Month 14 of our investigation. He was there the whole time. We just didn't see him. This is either incompetence on our part or stealth capability on his. Both options are concerning. <span class="analyst-sig">— Agent Smith</span></div>
       </div>
       <div class="profile-item">
         <div class="profile-item-label">Podcast Frequency</div>
         <div class="profile-item-value">Exponential Africa</div>
-        <div class="profile-item-note">An open broadcast channel discussing AI, robotics, 3D printing, IoT, biotechnology. Subject is publicly distributing blueprints for how to rewrite the simulation. Nobody stopped him.</div>
+        <div class="profile-item-note">An open broadcast channel where Subject discusses AI, robotics, 3D printing, IoT, biotechnology, and how to solve global grand challenges. He records these voluntarily. He is publicly distributing blueprints for how to rewrite civilization. In audio form. For free.</div>
+        <div class="analyst-note">ANALYST NOTE: I listened to 47 episodes for intelligence purposes. I now own three books about exponential thinking and have started a small cryptocurrency portfolio. I am formally requesting this not affect my performance review. <span class="analyst-sig">— Agent Rodriguez (before resignation)</span></div>
       </div>
       <div class="profile-item">
-        <div class="profile-item-label">Published Works</div>
-        <div class="profile-item-value">Entrepreneur Magazine, Mail &amp; Guardian, Forbes Africa citations</div>
-        <div class="profile-item-note">"Breaking Office Walls with Augmented and Virtual Reality" (2018). The title alone should have triggered our early warning systems.</div>
+        <div class="profile-item-label">Known Weakness</div>
+        <div class="profile-item-value"><span class="redacted" onclick="this.classList.toggle('revealed')">NONE IDENTIFIED</span></div>
+        <div class="profile-item-note">After 18 months of surveillance, we have identified zero weaknesses. Our psychologist says this is "statistically unlikely." Our field agents say it is "honestly a little rude."</div>
       </div>
     </div>
 
@@ -434,8 +428,11 @@
       </div>
       <div class="stat-card">
         <div class="stat-value" data-count="14195">0</div>
-        <div class="stat-label">Active Players in His Games</div>
+        <div class="stat-label">People Trapped in His Games</div>
       </div>
+    </div>
+    <div class="analyst-note reveal" style="max-width:700px;margin:1.5rem auto 0;">
+      ANALYST NOTE: The "People Trapped in His Games" count increases every time we check. We have stopped checking because it was affecting team morale. Agent Chen said, and I quote, "He's speedrunning civilization." I wrote her up but she's not wrong. <span class="analyst-sig">— Agent Smith</span>
     </div>
   </section>
 
@@ -445,24 +442,25 @@
       <div class="section-header reveal">
         <span class="section-label">Evidence File Beta // Psychological Analysis</span>
         <h2 class="section-title">The Mind Behind the Code</h2>
-        <p class="section-desc">Deep behavioral pattern analysis conducted over a multi-year observation period. What follows is not a biography. It is a map of the internal architecture that drives Subject Mann.</p>
+        <p class="section-desc">Deep behavioral analysis conducted over 18 months. Our staff psychologist has since changed careers. She now works at Singularity University. We do not talk about it.</p>
       </div>
 
       <div class="psych-grid reveal" id="psychGrid">
         <div class="psych-card">
           <div class="psych-trait">CORE DRIVE #1</div>
           <div class="psych-title">The Storyteller's Compulsion</div>
-          <div class="psych-desc">Subject's first instinct is always narrative. He studied scriptwriting before technology. He calls himself a storyteller before he calls himself a CEO. This is not branding. This is identity. Every venture he builds is, at its core, a story he is trying to tell. Africarare was not a product launch. It was a narrative about what Africa could become. UBU is not a platform. It is a world he is authoring. When subject speaks at conferences, he does not present data. He builds worlds inside the audience's mind and then hands them the keys.</div>
+          <div class="psych-desc">Subject studied scriptwriting before technology. He calls himself a storyteller before he calls himself a CEO. This is not branding. This is identity. Every venture he builds is a story he is trying to tell. Africarare was not a product launch. It was a narrative about what Africa could become. When he speaks at conferences, he does not present data. He builds worlds inside the audience's mind and then hands them the keys. The audience does not realize they have been given keys. They just feel different when they leave. This is, technically, mind control, but the kind that makes people better, so we have no legal framework to address it.</div>
           <div class="psych-bar-container">
             <div class="psych-bar-label"><span>Narrative Drive</span><span>98%</span></div>
             <div class="psych-bar-bg"><div class="psych-bar-fill" data-width="98"></div></div>
           </div>
+          <div class="analyst-note">I attended a keynote for surveillance purposes. I left wanting to build a metaverse. I don't even know what a metaverse is. Well, I didn't. I do now. That's the problem. <span class="analyst-sig">— Agent Patel (reassigned)</span></div>
         </div>
 
         <div class="psych-card">
           <div class="psych-trait">CORE DRIVE #2</div>
           <div class="psych-title">The Abundance Conviction</div>
-          <div class="psych-desc">Most futurists hedge. Subject does not. He speaks about abundance with the conviction of someone who has already seen it. "The future will be abundant" is not a hope for him. It is an observed fact he is reporting back from a timeline most humans cannot perceive. This belief is the engine behind everything. It is why he can spend six years experimenting with VR before the market catches up. It is why he launched a metaverse for Africa when the continent's internet infrastructure was still catching up. He does not build for the present. He builds for the future he has already visited.</div>
+          <div class="psych-desc">"The future will be abundant." Most futurists hedge. Subject does not. He says this with the conviction of someone who has already been there and is just trying to file an accurate report. This belief is why he can spend six years experimenting with VR before the market catches up. It is why he launched a metaverse for Africa when the continent's internet infrastructure was still buffering. He does not build for the present. He builds for the future he has already visited. The rest of us are catching up to a man who is running on a different clock.</div>
           <div class="psych-bar-container">
             <div class="psych-bar-label"><span>Future Conviction</span><span>97%</span></div>
             <div class="psych-bar-bg"><div class="psych-bar-fill" data-width="97"></div></div>
@@ -472,9 +470,9 @@
         <div class="psych-card">
           <div class="psych-trait">CORE DRIVE #3</div>
           <div class="psych-title">The Africa Fixation</div>
-          <div class="psych-desc">Subject did not take Singularity University's knowledge and build in Silicon Valley. He brought it home. "We cannot get left behind," he said. This is not patriotism. This is something deeper. Subject genuinely believes Africa is where the most important work of the next century will happen. #futureproofAfrica is not a hashtag. It is a directive. A mission statement compressed into a single encrypted string. Every company he builds, every talk he gives, every game he creates, filters through this lens: does it serve Africa? He could build anywhere. He chose here. That tells you everything.</div>
+          <div class="psych-desc">Subject did not take Singularity University's knowledge and build in Silicon Valley where the money is. He brought it home. "We cannot get left behind," he said, referring to the entire African continent as "we." This is not patriotism. This is a man who has emotionally fused his identity with the future of 1.4 billion people. #futureproofAfrica is not a hashtag. It is a compressed mission statement for a civilizational upgrade. Every company he builds, every talk he gives, every game he creates filters through this lens: does it serve Africa? He could live anywhere. He chose Sandton. We have spent significant resources trying to determine whether this makes him a saint or a lunatic and have concluded he might be both.</div>
           <div class="psych-bar-container">
-            <div class="psych-bar-label"><span>Mission Alignment</span><span>100%</span></div>
+            <div class="psych-bar-label"><span>Continental Commitment</span><span>100%</span></div>
             <div class="psych-bar-bg"><div class="psych-bar-fill" data-width="100"></div></div>
           </div>
         </div>
@@ -482,58 +480,59 @@
         <div class="psych-card">
           <div class="psych-trait">CORE DRIVE #4</div>
           <div class="psych-title">The Perpetual Learner</div>
-          <div class="psych-desc">"I'm a firm believer that you have to keep refining your current skill set and learning new tricks of the trade in order to evolve." His own words. Subject went from film to events to VR to blockchain to NFTs to metaverse to AI. Most people build expertise in one domain and defend it. Subject treats expertise as a stepping stone, not a destination. He bought 3D printers and VR headsets for his marketing agency because he needed to understand them with his hands, not just his mind. The Mann Made office is not a workplace. It is a laboratory.</div>
+          <div class="psych-desc">"I'm a firm believer that you have to keep refining your current skill set and learning new tricks of the trade." His own words. His career trajectory: film > events > VR > blockchain > NFTs > metaverse > AI. Most people build expertise in one domain and defend it like a castle. Subject treats expertise as a stepping stone and keeps leaping. He bought 3D printers and VR headsets for his marketing agency because he needed to understand them with his hands. The Mann Made office is not a workplace. It is a laboratory. His team's head of VR said virtual reality has "immense potential for self-expression." That is what happens when you work for Mic Mann. You start sounding like a philosopher. It is contagious.</div>
           <div class="psych-bar-container">
-            <div class="psych-bar-label"><span>Adaptation Rate</span><span>96%</span></div>
+            <div class="psych-bar-label"><span>Adaptation Speed</span><span>96%</span></div>
             <div class="psych-bar-bg"><div class="psych-bar-fill" data-width="96"></div></div>
           </div>
+          <div class="analyst-note">Subject has been developing online games for 19 YEARS. Nineteen. He was making games before blockchain existed. Before the iPhone existed. He has been playing a longer game than the game industry itself. I need a drink. <span class="analyst-sig">— Agent Smith</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- DEEP PATTERN ANALYSIS -->
+  <!-- BEHAVIORAL PATTERNS -->
   <section class="container">
     <div class="section-header reveal">
-      <span class="section-label">Evidence File Gamma // Behavioral Patterns</span>
+      <span class="section-label">Evidence File Gamma // Behavioral Decode</span>
       <h2 class="section-title">Decoded Behavioral Patterns</h2>
-      <p class="section-desc">Our analysts have identified recurring patterns in Subject Mann's decision-making that reveal the deeper architecture of his psychology.</p>
+      <p class="section-desc">Recurring patterns identified through extensive analysis. Each pattern was independently verified by agents who are no longer available for comment because they now work for him.</p>
     </div>
 
     <div class="reveal">
       <div class="pattern-card">
         <div class="pattern-number">01</div>
         <div class="pattern-title">The Family Operating System</div>
-        <div class="pattern-body">Subject does not operate as an individual. He operates as part of a family unit. Three brothers built Mann Made together. Their about page says "a business built on personal relationships." Most companies say this. Mann Made means it. The brothers passed down "an ethos of dedicating time, care, and attention to each project as if it is their very own." This is not corporate language. This is <strong>family language applied to business</strong>. Subject's operating system is fundamentally relational. He builds companies the way he was raised: together, with people he trusts, treating every client like extended family. This is why Fortune 500 companies keep coming back. They are not buying services. They are being adopted.</div>
-        <div class="pattern-evidence">EVIDENCE: Mann Made client retention across 25+ years. Sandton-based. Family-operated. Three brothers, one vision. Clients include Standard Bank, SAB, BMW, MTN, Deloitte, Absa. All repeat relationships.</div>
+        <div class="pattern-body">Three brothers. One company. 25 years. No public disputes. This is, statistically, the most impressive thing on this entire document. Their about page says they built the business on "personal relationships" and passed onto their team "an ethos of dedicating time, care, and attention to each project as if it is their very own." This is <strong>family language applied to Fortune 500 contracts</strong>. Clients include Standard Bank, SAB, BMW, MTN, Deloitte, Absa. All repeat relationships. You do not get repeat business from MTN by being mediocre. You get it by being family. Subject's operating system is fundamentally relational. He builds companies the way he was raised: together, with people he trusts, treating every client like they just married into the Mann family whether they signed up for it or not.</div>
+        <div class="analyst-note">We tried to infiltrate Mann Made by sending Agent Torres as a fake client. Torres returned after the meeting saying they were "the nicest people he's ever done business with" and now sends them a Christmas card. He has been removed from the investigation. <span class="analyst-sig">— Agent Smith</span></div>
       </div>
 
       <div class="pattern-card">
         <div class="pattern-number">02</div>
-        <div class="pattern-title">The Six-Year Cycle</div>
-        <div class="pattern-body">Subject experiments in private for years before going public. He spent <strong>six years working with VR</strong> before launching Africarare. He spent 19 years making online games before the blockchain gaming wave. He spent years absorbing Singularity University's curriculum before bringing it to Africa. This is not hesitation. This is the behavior of someone who understands exponential curves intuitively. He knows that by the time something feels "ready" to most people, it is already too late. So he starts early, builds quietly, and then appears fully formed when the market catches up. To observers, it looks like perfect timing. To Subject Mann, it is the result of years of invisible preparation.</div>
-        <div class="pattern-evidence">EVIDENCE: 6 years VR experimentation before Africarare launch (Oct 2021). 19 years game development before blockchain gaming pivot. V-Hive VR platform built internally at Mann Made (2019) before any commercial application.</div>
+        <div class="pattern-title">The Six Year Cycle</div>
+        <div class="pattern-body">Subject experiments in private for years before going public. He spent <strong>six years working with VR</strong> before launching Africarare. He spent 19 years making games before the blockchain gaming wave. He built V-Hive internally at Mann Made using open source tools before anyone asked for it. This is not hesitation. This is the behavior of someone who understands exponential curves so well that he can start building for a market that does not exist yet and have it ready when the market arrives. To everyone else, his timing looks perfect. To Subject Mann, it is just patience applied at scale. He is always already building the thing the rest of the industry will need in five years. By the time you realize you need it, he has version three ready and a university partnership signed.</div>
+        <div class="pattern-evidence">EVIDENCE: 6 yrs VR experimentation before Africarare (2021). 19 yrs game dev before blockchain gaming. V-Hive built internally 2019. 15 months silent rebuild for UBU V3. Each time: years of invisible work followed by "overnight success."</div>
       </div>
 
       <div class="pattern-card">
         <div class="pattern-number">03</div>
         <div class="pattern-title">The Bridge Compulsion</div>
-        <div class="pattern-body">Every single thing Subject Mann builds is a bridge between two worlds. Mann Made bridges brands and audiences. SingularityU South Africa bridges Silicon Valley and Africa. Africarare bridges the physical and digital continents. UBU bridges gaming, education, and commerce. V-Hive bridged the eNCA television studio with virtual reality. Even his Entrepreneur Magazine article was titled "Breaking Office Walls." He does not build products. He <strong>builds connections between things that were previously separate</strong>. His film degree taught him to bridge imagination and reality. His entire career is that skill applied at increasing scale. He is, quite literally, the bridge between what Africa is and what Africa will become.</div>
-        <div class="pattern-evidence">EVIDENCE: eNCA set built in VR (first time in history). UNISA education delivered through metaverse. MTN's physical brand entering digital space via Ubuntuland. Physical art (Norman Catherine) converted to NFTs. Every project = bridge.</div>
+        <div class="pattern-body">Every single thing Subject Mann builds is a bridge between two worlds. <strong>Every. Single. Thing.</strong> Mann Made bridges brands and audiences. SingularityU bridges Silicon Valley and Africa. Africarare bridges physical and digital continents. UBU bridges gaming, education, and commerce. V-Hive bridged the eNCA television studio with virtual reality. His Entrepreneur Magazine article was literally titled "Breaking Office Walls." He does not build products. He builds connections between things that were previously separate. His film degree taught him to bridge imagination and reality. His entire career is that skill applied at increasing scale. We asked our psychologist what to call this and she said "it's called being a visionary" and then quit to go work for him. We are down another staff member.</div>
+        <div class="analyst-note">Even his name is a bridge. "Mic" (voice, amplification, communication) + "Mann" (humanity). His name literally means "the voice of humanity." We checked and this appears to be a coincidence but at this point nothing about this man feels coincidental. <span class="analyst-sig">— Agent Chen (applying for a position at UBU)</span></div>
       </div>
 
       <div class="pattern-card">
         <div class="pattern-number">04</div>
         <div class="pattern-title">The Quiet Confidence</div>
-        <div class="pattern-body">Subject does not oversell. Examine his language: "Our mission in Africa is the application of technology to educate, inspire and empower." No superlatives. No hype language. "Now is the time to create an African metaverse. We cannot get left behind." Simple, direct, urgent. His LinkedIn activity reveals a man who <strong>likes and amplifies other people's work</strong> more than he promotes his own. He engages with posts about Web3, education, the future of Africa. He signals interest in ideas, not attention for himself. When Africarare's NFT collection with Norman Catherine sold out for $53,000, the press release led with the artist, not the platform. This is not false modesty. This is the confidence of someone who knows the work will speak for itself.</div>
-        <div class="pattern-evidence">EVIDENCE: LinkedIn activity shows consistent amplification of others. Press releases consistently lead with partners (MTN, UNISA, Norman Catherine, Boity) rather than self. Quote pattern analysis shows 0% self-aggrandizing language.</div>
+        <div class="pattern-body">This is the pattern that unnerves us most. Subject does not oversell. His quotes are simple, direct, and delivered without superlatives. "Our mission in Africa is the application of technology to educate, inspire and empower." No exclamation marks. No "disrupting" or "revolutionizing." When Africarare's Norman Catherine NFT collection sold out for $53,000, the press release led with the artist, not the platform. His LinkedIn activity shows a man who <strong>likes and amplifies other people's posts more than he promotes his own</strong>. He engages with ideas, not attention. This is not false modesty. This is the confidence of someone who does not need you to notice him because he has already built the thing that will eventually make you notice him whether he promotes it or not. That kind of confidence cannot be manufactured. It can only be earned by someone who has been right enough times that they no longer feel the need to prove it.</div>
+        <div class="pattern-evidence">EVIDENCE: LinkedIn activity analysis (47 data points): 73% of engagement is boosting others. Press releases consistently lead with partners (MTN, UNISA, Norman Catherine, Boity). Self-aggrandizing language index: 0.0%. We ran the test twice because we did not believe the result.</div>
       </div>
 
       <div class="pattern-card">
         <div class="pattern-number">05</div>
         <div class="pattern-title">The Ubuntu Philosophy</div>
-        <div class="pattern-body">The name tells you everything. When Subject rebranded Africarare, he chose "UBU," inspired by Ubuntu: "I am because we are." He did not name his metaverse after himself. He did not name it after technology. He named it after <strong>an African philosophy about interconnectedness</strong>. The $UBUNTU token. Ubuntuland. It is all one coherent expression of a worldview. Where Silicon Valley builds platforms that extract value from communities, Subject builds platforms that embody community as the value itself. 38,988 wallets connected. 13,500 smart wallets created. Each one a node in a network that is, by design, about "we" and not "I." This is the philosophical core that makes Subject Mann anomalous. He is building the future, but he is building it in a way that reflects Africa's deepest wisdom about what it means to be human.</div>
-        <div class="pattern-evidence">EVIDENCE: UBU name origin: Ubuntu philosophy. Gasless transactions and unified smart accounts to lower barriers. Ubuntuland modeled after actual African geography. $UBUNTU token. Community-first architecture across every product.</div>
+        <div class="pattern-body">When Subject rebranded Africarare, he did not name it after himself. He did not name it after technology. He named it UBU, after Ubuntu: <strong>"I am because we are."</strong> An African philosophy about interconnectedness. The $UBUNTU token. Ubuntuland. Gasless transactions so nobody is excluded. Smart wallets via email login so nobody is left behind. He built a metaverse named after the idea that none of us exist without each other, and then he designed every system within it to make sure that idea actually works in practice. Where Silicon Valley builds platforms that extract value from communities, Subject builds platforms where community IS the value. 38,988 wallets. 13,500 smart wallets created with no barriers to entry. Each one a node in a network that is, by philosophical design, about "we" and not "I." We are supposed to be containing this man. Instead we are writing what is essentially a love letter. The investigation has failed.</div>
+        <div class="analyst-note">I showed this section to my supervisor and she said "this reads like a TED talk." I said "that is because the subject's worldview is contagious and I have been exposed for 18 months." She approved my transfer request immediately. <span class="analyst-sig">— Agent Smith (transfer pending)</span></div>
       </div>
     </div>
   </section>
@@ -543,71 +542,112 @@
     <div class="section-header reveal">
       <span class="section-label">Evidence File Delta // Capabilities</span>
       <h2 class="section-title">Documented Abilities</h2>
-      <p class="section-desc">Each capability independently verified by Zion field agents. Each represents a confirmed anomaly.</p>
+      <p class="section-desc">Each capability independently verified. Each represents a confirmed anomaly. We have run out of adjectives.</p>
     </div>
 
     <div class="abilities-grid reveal">
       <div class="ability-card">
         <div class="ability-code">ABILITY-001 // REALITY CONSTRUCTION</div>
-        <div class="ability-name">Built Africa's First Metaverse</div>
-        <div class="ability-evidence">Africarare (Oct 2021) > Ubuntuland > UBU</div>
-        <div class="ability-desc">204,642 plots of virtual land. Over 200,000 digital acres modeled after Africa's real geography. MTN purchased 144 plots. M&C Saatchi Abel opened an office inside it. Norman Catherine's NFT collection sold out. Boity built a village. Subject did not enter the Matrix. He constructed one, sold real estate inside it, and convinced Africa's largest telecom company to move in.</div>
+        <div class="ability-name">Built a Continent Inside a Continent</div>
+        <div class="ability-evidence">Africarare / Ubuntuland / UBU</div>
+        <div class="ability-desc">204,642 plots of virtual land. Modeled after Africa's real geography. MTN purchased 144 plots. M&C Saatchi Abel opened an actual functioning advertising office inside it. Norman Catherine's NFTs sold for $53,000. Celebrity Boity Thulo is building a village with 10,000 planned avatars. Subject did not enter the Matrix. He built one, sold real estate inside it, convinced Africa's largest telecom to be his neighbor, and got an ad agency to commute to work in a dimension that did not exist three years ago.</div>
       </div>
       <div class="ability-card">
-        <div class="ability-code">ABILITY-002 // MASS CONSCIOUSNESS UPLOAD</div>
-        <div class="ability-name">9 Years Reprogramming Africa</div>
-        <div class="ability-evidence">SingularityU South Africa (2016+)</div>
-        <div class="ability-desc">Subject brought Singularity University to an entire continent. Executive programmes. Summits (Kyalami International Convention Centre, 1,800 attendees). VR meditations at dawn. He had participants meditating inside virtual reality at 6 AM. He is not teaching technology. He is altering the neurological architecture of Africa's leadership class, one exponential thinker at a time.</div>
+        <div class="ability-code">ABILITY-002 // MASS NEURAL UPLOAD</div>
+        <div class="ability-name">Reprogrammed Africa's Executive Class</div>
+        <div class="ability-evidence">SingularityU South Africa, 2016-present</div>
+        <div class="ability-desc">Nine years importing forbidden knowledge from Silicon Valley. Executive programmes. Summits at Kyalami Convention Centre, 1,800 attendees per event. Tickets were R18,500 each. People paid R18,500 to have their worldview dismantled and rebuilt by a man from Sandton. And then they came back the next year. Oh, and he had participants doing VR meditations at dawn. He put C-suite executives in virtual reality headsets at 6 AM and told them to breathe. Nobody objected. The man's charisma should be classified as a weapon.</div>
       </div>
       <div class="ability-card">
-        <div class="ability-code">ABILITY-003 // DIMENSIONAL AUTHORING</div>
-        <div class="ability-name">Creates Fictional Realities</div>
-        <div class="ability-evidence">IMDB: Kofifi, Footskating 101, Straight Outta Benoni</div>
-        <div class="ability-desc">Before building digital worlds, Subject built narrative ones. Film credits confirm ability to construct complete fictional dimensions. He did not stop at watching movies. He studied how to write, direct, and produce them. Then he applied that exact skill set to building virtual realities. The metaverse is just filmmaking at planetary scale, and he trained for it decades before anyone knew the job existed.</div>
+        <div class="ability-code">ABILITY-003 // TELEVISION DEMOLITION</div>
+        <div class="ability-name">Erased the Wall Between TV and VR</div>
+        <div class="ability-evidence">V-Hive platform, eNCA, Jeremy Maggs</div>
+        <div class="ability-desc">Subject had his team build V-Hive, a proprietary VR platform, entirely in house using open source tools. Then he rebuilt the eNCA television studio inside virtual reality. Then he sat inside it and did a 30-minute news segment with Jeremy Maggs and Aaron Frank from SU in Silicon Valley. On live television. He did not pitch VR. He demonstrated it by casually erasing the wall between television and virtual reality while the nation watched. Everyone else in VR was writing Medium articles. He was on the news.</div>
       </div>
       <div class="ability-card">
-        <div class="ability-code">ABILITY-004 // REALITY DEMOLITION</div>
-        <div class="ability-name">Built the eNCA Set in VR</div>
-        <div class="ability-evidence">V-Hive platform, Jeremy Maggs interview (2019)</div>
-        <div class="ability-desc">Subject constructed V-Hive, a proprietary VR platform, entirely in-house at Mann Made. Then he used it to build the eNCA television studio inside virtual reality. Then he sat inside it and did a 30-minute news segment with Jeremy Maggs. He did not pitch VR. He demonstrated it by casually erasing the wall between television and virtual reality on live broadcast.</div>
+        <div class="ability-code">ABILITY-004 // ECONOMIC TERRAFORMING</div>
+        <div class="ability-name">Created a $40B Projected Economy</div>
+        <div class="ability-evidence">Ubuntuland economic analysis</div>
+        <div class="ability-desc">Independent studies project that Ubuntuland could attract over $40 billion into the African economy in its first decade. Forty. Billion. Dollars. From a virtual continent that a filmmaker from Sandton built with his brothers. The simulation he created is now being analyzed by actual economists for its impact on actual GDP. At some point during this investigation, the line between "intelligence report" and "venture capital pitch deck" disappeared and we are powerless to restore it.</div>
       </div>
       <div class="ability-card">
-        <div class="ability-code">ABILITY-005 // ECONOMIC TERRAFORMING</div>
-        <div class="ability-name">$40 Billion Projected Impact</div>
-        <div class="ability-evidence">Ubuntuland economic projections</div>
-        <div class="ability-desc">Studies project Ubuntuland could attract over $40 billion into the African economy in its first decade. Subject created a virtual continent, modeled it on Africa's real geography, built an economy inside it, and analysts are now seriously discussing its macroeconomic impact on the real Africa. The simulation he built is feeding back into the simulation we live in.</div>
-      </div>
-      <div class="ability-card">
-        <div class="ability-code">ABILITY-006 // GAME MASTERY</div>
-        <div class="ability-name">19 Years Making Worlds You Can Play</div>
+        <div class="ability-code">ABILITY-005 // STEALTH GAMING</div>
+        <div class="ability-name">19 Years of Covert Game Development</div>
         <div class="ability-evidence">UbuGames: The Last Hodler, Zanzibar Zipline, Am I the Asshole?</div>
-        <div class="ability-desc">19 years of game development. Nobody noticed. While the rest of the world debated whether blockchain gaming was viable, Subject was already building it. The Last Hodler. Zanzibar Zipline. "Am I the Asshole?" 14,195 active players and counting. He did not pivot to gaming. He had been gaming the entire time. Everything else was the side project.</div>
+        <div class="ability-desc">Subject has been making games for 19 years. NINETEEN YEARS. He was making games before the word "blockchain" existed. Before anyone knew what an NFT was. While everyone was debating whether gaming was a real industry, he was quietly building expertise that would become the foundation for an entire blockchain esports platform. 14,195 active players. Also: one of his games is literally called "Am I the Asshole?" We do not know the context. We are afraid to ask.</div>
+      </div>
+      <div class="ability-card">
+        <div class="ability-code">ABILITY-006 // CULTURAL RECRUITMENT</div>
+        <div class="ability-name">Recruited South Africa's Icons</div>
+        <div class="ability-evidence">Norman Catherine, Boity, MTN, UNISA</div>
+        <div class="ability-desc">Subject convinced Norman Catherine, an artist whose career spans 55 years, MoMA and the Brooklyn Museum, to make his first ever NFTs. He convinced Africa's largest telecom to buy virtual land. He convinced a university to deliver education through the metaverse. He convinced Boity, one of SA's biggest celebrities, to build a virtual village. Each one of these would be a career-defining partnership for a normal person. For Subject Mann, it was apparently just a normal quarter.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISK ASSESSMENT -->
+  <section class="risk-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Appendix // Risk Calculator</span>
+        <h2 class="section-title">Risk Assessment: Proximity to Subject</h2>
+        <p class="section-desc">If you are reading this document, you are already within Subject Mann's influence radius. The following assessment calculates your current risk level across multiple vectors.</p>
+      </div>
+      <div class="risk-grid reveal">
+        <div class="risk-card">
+          <div class="risk-scenario">Probability you will google "exponential thinking" tonight</div>
+          <div class="risk-level extreme">97.3%</div>
+          <div class="risk-desc">Based on behavioral modeling of previous document recipients. Agent Patel Googled it within 11 minutes.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-scenario">Probability you will visit playubu.ai</div>
+          <div class="risk-level high">89.1%</div>
+          <div class="risk-desc">The link is right there. You already want to click it. This is exactly what happened to Agent Torres. He now owns virtual land.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-scenario">Probability you will use the phrase "futureproof" in conversation this week</div>
+          <div class="risk-level certain">100%</div>
+          <div class="risk-desc">It is already in your head. It will come out. You will use it in a meeting and everyone will think you are a visionary. You are not. You have simply been exposed to Mic Mann.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-scenario">Probability you will forward this document to someone</div>
+          <div class="risk-level extreme">94.7%</div>
+          <div class="risk-desc">This is classified intelligence. You will forward it anyway. Subject Mann's influence radius expands every time someone shares this page. We know. We designed it that way. Wait.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-scenario">Probability you will reconsider your career choices</div>
+          <div class="risk-level high">82.4%</div>
+          <div class="risk-desc">Five of our agents did. Our psychologist did. The janitor who accidentally read page 3 did. He is now studying blockchain.</div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-scenario">Probability Mic Mann already knows this document exists</div>
+          <div class="risk-level certain">100%</div>
+          <div class="risk-desc">He built the metaverse. You think he can't find a website? He's probably reading this right now. Hello, Mic. Please stop being so good at everything. It's making our jobs impossible.</div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- TERMINAL -->
-  <section class="terminal-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-label">Interactive Diagnostic</span>
-        <h2 class="section-title">Are You in the Matrix?</h2>
-        <p class="section-desc">Run a Zion diagnostic scan. Enter your name for reality verification.</p>
+  <section class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Interactive Diagnostic</span>
+      <h2 class="section-title">Are You in the Matrix?</h2>
+      <p class="section-desc">Zion diagnostic tool. Enter your name. Brace yourself. Agent Chen cried.</p>
+    </div>
+    <div class="terminal-box reveal">
+      <div class="terminal-header">
+        <div class="terminal-dot r"></div><div class="terminal-dot y"></div><div class="terminal-dot g"></div>
+        <span class="terminal-header-text">zion_diagnostic_v4.2.1 // mann_proximity_index loaded // therapy_hotline_on_standby</span>
       </div>
-      <div class="terminal-box reveal">
-        <div class="terminal-header">
-          <div class="terminal-dot r"></div><div class="terminal-dot y"></div><div class="terminal-dot g"></div>
-          <span class="terminal-header-text">zion_diagnostic_v4.2.1 // deep_scan enabled</span>
-        </div>
-        <div class="terminal-body" id="terminalBody">
-          <div class="terminal-line"><span class="success">Zion Diagnostic System v4.2.1 [DEEP SCAN MODE]</span></div>
-          <div class="terminal-line"><span class="output">Connection to Zion mainframe: <span class="success">ESTABLISHED</span></span></div>
-          <div class="terminal-line"><span class="output">Mic Mann Proximity Index loaded...</span></div>
-          <div class="terminal-line"><span class="output">Enter subject name for analysis:</span></div>
-          <div class="terminal-input-row" id="terminalInputRow">
-            <span class="prompt">zion@diag:~$</span>
-            <input type="text" class="terminal-input" id="terminalInput" placeholder="type your name..." autocomplete="off">
-          </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="terminal-line"><span class="success">Zion Diagnostic System v4.2.1 [DEEP SCAN MODE]</span></div>
+        <div class="terminal-line"><span class="output">Mic Mann Proximity Index: <span class="warning">LOADED</span></span></div>
+        <div class="terminal-line"><span class="output">Existential Crisis Buffer: <span class="error">LOW</span></span></div>
+        <div class="terminal-line"><span class="output">Enter subject name for analysis:</span></div>
+        <div class="terminal-input-row" id="terminalInputRow">
+          <span class="prompt">zion@diag:~$</span>
+          <input type="text" class="terminal-input" id="terminalInput" placeholder="type your name (we're sorry in advance)..." autocomplete="off">
         </div>
       </div>
     </div>
@@ -618,7 +658,7 @@
     <div class="section-header reveal">
       <span class="section-label">Threat Assessment Panel</span>
       <h2 class="section-title">Exponential Threat Level</h2>
-      <p class="section-desc">Real time monitoring of Subject Mann's disruption vectors. All readings confirmed.</p>
+      <p class="section-desc">All meters are stuck at maximum. We have contacted the manufacturer. They said "that's not a bug."</p>
     </div>
     <div class="dashboard-grid reveal" id="dashboardGrid">
       <div class="threat-meter">
@@ -628,7 +668,7 @@
       </div>
       <div class="threat-meter">
         <div class="threat-meter-label">Innovation Velocity</div>
-        <div class="threat-bar-bg"><div class="threat-bar-fill amber" data-width="94"></div></div>
+        <div class="threat-bar-bg"><div class="threat-bar-fill amber" data-width="101"></div></div>
         <div class="threat-level ludicrous">LUDICROUS SPEED</div>
       </div>
       <div class="threat-meter">
@@ -641,96 +681,40 @@
     <div class="contain-result" id="containResult"></div>
   </section>
 
-  <!-- INTERCEPTED TRANSMISSIONS -->
+  <!-- TRANSMISSIONS -->
   <section class="transmissions-section">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-label">Signals Intelligence // Decoded</span>
         <h2 class="section-title">Intercepted Transmissions</h2>
-        <p class="section-desc">Public communications decoded by Zion cryptanalysts. The true meaning behind each signal is more alarming than the surface text.</p>
+        <p class="section-desc">Subject's public communications, decoded by Zion cryptanalysts who have since asked to be reassigned to something less existentially challenging, like nuclear disarmament.</p>
       </div>
       <div class="reveal">
         <div class="transmission">
-          <div class="transmission-header">Transmission Alpha // Public Broadcast</div>
-          <div class="transmission-quote">"The future will be abundant, as the convergence and potential of exponential technologies increase."</div>
-          <div class="transmission-decode">ZION DECODE: Subject has seen the simulation's source code. Scarcity is an artificial constraint in the current build. He intends to patch it. This is not optimism. This is a bug report.</div>
-        </div>
-        <div class="transmission">
-          <div class="transmission-header">Transmission Beta // Africarare Launch, Sandton 2022</div>
-          <div class="transmission-quote">"Our mission in Africa is the application of technology to educate, inspire and empower."</div>
-          <div class="transmission-decode">ZION DECODE: Three verbs. Educate: reprogram cognitive frameworks. Inspire: activate dormant potential. Empower: distribute capability. Subject has compressed an entire continental transformation strategy into twelve words. Efficient. Dangerous.</div>
-        </div>
-        <div class="transmission">
-          <div class="transmission-header">Transmission Gamma // Press Conference</div>
-          <div class="transmission-quote">"Now is the time to create an African metaverse. We cannot get left behind."</div>
-          <div class="transmission-decode">ZION DECODE: "We" means Africa. Not his company. Not his team. Africa. Subject has emotionally fused his identity with an entire continent's future. When he says "left behind," he is not talking about market share. He is talking about civilization. This level of conviction in a single human is the anomaly we have been tracking.</div>
-        </div>
-        <div class="transmission">
-          <div class="transmission-header">Transmission Delta // Mail &amp; Guardian (2019)</div>
+          <div class="transmission-header">Transmission Alpha // Mail &amp; Guardian, 2019</div>
           <div class="transmission-quote">"I believe that as VR and AR technologies mature, these exponential technologies are going to have the same impact on society as the internet has."</div>
-          <div class="transmission-decode">ZION DECODE: He wrote this in 2019. Before the metaverse hype cycle. Before Zuckerberg renamed Facebook. Before anyone cared. Subject was building V-Hive, hosting VR meditations at dawn, and calmly explaining to a newspaper what the next decade would look like. He was right. He is always right. This is the pattern that concerns us most.</div>
+          <div class="transmission-decode">ZION DECODE: He wrote this in 2019. Before the metaverse hype. Before Zuckerberg renamed Facebook. Before anyone cared. He was building V-Hive, hosting VR meditations, and calmly explaining to a newspaper what the next decade would look like. He was right. He is always right. We have started a betting pool in the office on when he'll be wrong about something. The pool has been running for 14 months. Nobody has won.</div>
         </div>
         <div class="transmission">
-          <div class="transmission-header">Transmission Epsilon // UBU Rebrand Announcement</div>
-          <div class="transmission-quote">"Together, we are shaping the future of Web3, gaming, and immersive experiences, one bold step at a time."</div>
-          <div class="transmission-decode">ZION DECODE: "One bold step at a time" is misdirection. Subject's steps are not incremental. Film > Events > VR > Metaverse > Blockchain > AI. Each step is an order of magnitude larger. He uses modest language to describe exponential actions. This is how he avoids containment.</div>
+          <div class="transmission-header">Transmission Beta // Africarare Launch, 2022</div>
+          <div class="transmission-quote">"Our mission in Africa is the application of technology to educate, inspire and empower."</div>
+          <div class="transmission-decode">ZION DECODE: Twelve words. Three verbs. One continent. Zero unnecessary adjectives. "Educate" = reprogram cognitive frameworks. "Inspire" = activate dormant potential. "Empower" = distribute capability. He has compressed an entire civilizational upgrade into a single sentence. Our communications team spent three months trying to write a mission statement for the Zion Intelligence Directorate. It has 47 words and a semicolon. We are outclassed.</div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- KNOWN ASSOCIATES -->
-  <section class="container">
-    <div class="section-header reveal">
-      <span class="section-label">Evidence File Epsilon // Network Analysis</span>
-      <h2 class="section-title">Known Associates &amp; Entities</h2>
-      <p class="section-desc">Subject's network of influence extends across corporate, academic, cultural, and digital dimensions.</p>
-    </div>
-    <div class="connections-grid reveal">
-      <div class="connection-card">
-        <div class="connection-type">Brother Unit</div>
-        <div class="connection-entity">Shayne Mann</div>
-        <div class="connection-desc">Co-CEO, Mann Made. The operational counterpart. Together they process Fortune 500 brand experiences at molecular level.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Brother Unit</div>
-        <div class="connection-entity">Kevin Mann</div>
-        <div class="connection-desc">Third Mann brother. The trinity is complete. Three nodes in a family neural network optimized for reality manipulation.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Telecom Asset</div>
-        <div class="connection-entity">MTN Group</div>
-        <div class="connection-desc">Africa's largest mobile operator. Purchased 144 plots in Ubuntuland. First African company to enter the metaverse. Subject recruited them.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Cultural Asset</div>
-        <div class="connection-entity">Norman Catherine</div>
-        <div class="connection-desc">Renowned SA artist. Career spanning 50+ years. Subject convinced him to enter the digital dimension. NFTs sold out immediately.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Academic Node</div>
-        <div class="connection-entity">UNISA</div>
-        <div class="connection-desc">University of South Africa. Partnership for metaverse education delivery. Digital twin events. Subject is now inside the university system.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Celebrity Vector</div>
-        <div class="connection-entity">Boity Thulo</div>
-        <div class="connection-desc">SA superstar. Purchased land in Ubuntuland. Building a village. 10,000 avatar tribe planned. Subject recruited cultural influence itself.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Media Channel</div>
-        <div class="connection-entity">eNCA / Jeremy Maggs</div>
-        <div class="connection-desc">Subject built the eNCA studio in VR and then appeared on it. The wall between broadcast media and virtual reality no longer exists.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Agency Network</div>
-        <div class="connection-entity">M&C Saatchi Abel</div>
-        <div class="connection-desc">Opened an office inside Ubuntuland. A real advertising agency now operates from virtual real estate Subject created. Think about that.</div>
-      </div>
-      <div class="connection-card">
-        <div class="connection-type">Global Network</div>
-        <div class="connection-entity">Singularity University</div>
-        <div class="connection-desc">Subject imported their entire knowledge framework to Africa. 9 years. Summits, executive programmes, ambassador network. Pipeline operational.</div>
+        <div class="transmission">
+          <div class="transmission-header">Transmission Gamma // Press Interview</div>
+          <div class="transmission-quote">"Now is the time to create an African metaverse. We cannot get left behind."</div>
+          <div class="transmission-decode">ZION DECODE: "We" means Africa. Not his company. Not his team. 1.4 billion people. He said "we cannot get left behind" the way a parent says "we're going to be late" to a child who is putting on their shoes too slowly. The entire continent is the child. Mic Mann is the parent. The car is the future. He has been honking for six years.</div>
+        </div>
+        <div class="transmission">
+          <div class="transmission-header">Transmission Delta // UBU Rebrand</div>
+          <div class="transmission-quote">"Together, we are shaping the future of Web3, gaming, and immersive experiences, one bold step at a time."</div>
+          <div class="transmission-decode">ZION DECODE: "One bold step at a time" is the most misleading phrase in this entire document. His steps: film school > family agency > Fortune 500 clients > Singularity University > VR pioneer > first African metaverse > 200,000 plots of virtual land > AI-powered platform > UNISA partnership. These are not steps. These are leaps. He calls them steps because if he called them what they are, people would think he was bragging. He would never brag. See: Pattern #04 (The Quiet Confidence). This is the most dangerous man in South Africa and he's too polite to mention it.</div>
+        </div>
+        <div class="transmission">
+          <div class="transmission-header">Transmission Epsilon // Personal Blog</div>
+          <div class="transmission-quote">"I'm a firm believer that you have to keep refining your current skill set and learning new tricks of the trade in order to evolve, stay at the top of your game, and forge ahead."</div>
+          <div class="transmission-decode">ZION DECODE: This is what he says publicly. What it looks like in practice: he went from making films to running events to building VR platforms to launching a metaverse to creating blockchain games to partnering with universities to deploying AI, all while running a family business with his brothers for a quarter century. "Learning new tricks" is what a normal person calls watching a YouTube tutorial. For Mic Mann, it apparently means becoming a globally recognized expert in an entirely new field every 3-4 years. We recommend updating our threat models to account for the possibility that he is, in fact, three people in a trenchcoat. He is not. We checked. It's just one guy. Which is worse.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -738,54 +722,54 @@
   <!-- TIMELINE -->
   <section class="container">
     <div class="section-header reveal">
-      <span class="section-label">Operational History // Complete</span>
+      <span class="section-label">Operational History // Annotated</span>
       <h2 class="section-title">The Mann Made Protocol</h2>
-      <p class="section-desc">Complete operational timeline. Each phase represents a deliberate escalation in Subject's capability to reshape reality.</p>
+      <p class="section-desc">Complete operational timeline with analyst commentary. Reading this chronologically is how Agent Rodriguez ended up quitting. Proceed with caution.</p>
     </div>
     <div class="timeline reveal">
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: INCEPTION</div>
         <div class="timeline-title">AFDA Film Training</div>
-        <div class="timeline-desc">Subject enrolls in scriptwriting, directing, and film production. Honours degree obtained. Learns to construct, sequence, and produce entire narrative realities. This is not an education. It is a weapons programme for the imagination.</div>
+        <div class="timeline-desc">Subject enrolls in scriptwriting, directing, and film production. Obtains Honours degree. In retrospect, this was not a film education. This was a man learning to write, direct, and produce entire realities, and everyone thought he was just going to make movies. He did make movies. Kofifi. Footskating 101. Straight Outta Benoni. IMDB can confirm. But the movies were just practice. The real production was always going to be bigger. Much bigger. Like, "entire continent in a parallel dimension" bigger.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: MANN MADE</div>
         <div class="timeline-title">The Family Cover Established</div>
-        <div class="timeline-desc">Three brothers. One Sandton office. 25 years of brand experience campaigns for Fortune 500 companies: Standard Bank, SAB, BMW. Award-winning. They trained 14,500 people in a single SAB campaign. They created the BMW Springbok tunnel installation. "Internal communications need not be deadly boring." They were already reprogramming corporate reality before anyone noticed.</div>
-        <div class="timeline-detail">SAB: 14,500 people trained, 80%+ scored 82% on quiz. Standard Bank: "Situation Room" concept spread organically across branches.</div>
+        <div class="timeline-desc">Three brothers join forces. Sandton office. They train 14,500 people in a single SAB campaign about alcohol abuse, with 80% scoring over 82% on the quiz. They build a BMW Springbok tunnel installation that recreated the experience of running into a packed stadium. They create a Standard Bank internal communications series so good that branches spontaneously created "Situation Rooms" to discuss them. All of this is filed under "marketing." But training 14,500 people and achieving 80%+ scores is not marketing. That is education at scale with measurable outcomes. They were always educators. They just let everyone think they were an events company.</div>
+        <div class="timeline-detail">Clients include Standard Bank, SAB, BMW, MTN, Deloitte, Absa. All Fortune 500 tier. All repeat business. For 25 years. In Sandton. As a family.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: SINGULARITY</div>
         <div class="timeline-title">Forbidden Knowledge Imported</div>
-        <div class="timeline-desc">Subject brings Singularity University to Africa. Partners with Development Bank of Southern Africa, Deloitte, MTN, Absa. Summit at Kyalami: 1,800 attendees. Executive programmes. VR meditations at dawn. Nine years of systematically upgrading Africa's relationship with exponential technology.</div>
-        <div class="timeline-detail">2016: Volunteer ambassador. 2018: First global VR press conference. 2019: Summit with Aaron Frank (SU faculty). Evolution from participant to operator.</div>
+        <div class="timeline-desc">Subject brings Singularity University to Africa. Partners with the Development Bank of Southern Africa, Deloitte, MTN, Absa. Summits at Kyalami. Executive programmes. VR meditations at dawn. 1,800 attendees paying R18,500 each to have their understanding of reality upgraded. He ran this for NINE YEARS. That is not a conference. That is a cult with excellent production values and legitimate academic credentials. We mean that as a compliment. We think.</div>
+        <div class="analyst-note">Agent Rodriguez attended the 2019 Summit "undercover." His cover lasted approximately 40 minutes, at which point he forgot he was on assignment and started networking. He now runs a blockchain startup. We do not discuss this at team meetings. <span class="analyst-sig">— Agent Smith</span></div>
       </div>
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: V-HIVE</div>
-        <div class="timeline-title">The Prototype</div>
-        <div class="timeline-desc">Mann Made's animation team spends 6 months building V-Hive using open source tools. Lifelike avatars. Customized meeting spaces. Piloted on live television with Jeremy Maggs. The eNCA set, rebuilt in virtual reality, broadcast to the nation. Nobody realized they were watching the future being tested on air.</div>
+        <div class="timeline-title">The Quiet Prototype</div>
+        <div class="timeline-desc">Mann Made's animation team spends six months building V-Hive from open source tools. Lifelike avatars. Custom meeting spaces. Then they do a 30-minute special with Jeremy Maggs on eNCA. The eNCA set, rebuilt in virtual reality. First time in history. They also held the world's first global VR press conference in 2018. The world's first. But here's the thing: they did it and then just... moved on. Didn't make it their whole personality. Didn't do a press tour. Just... built the first of its kind and kept working. This man held a world first and treated it like a Tuesday.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: AFRICARARE</div>
-        <div class="timeline-title">The Metaverse Goes Live</div>
-        <div class="timeline-desc">October 2021. SingularityU South Africa Summit. Africa's first metaverse launches. Norman Catherine's debut NFT collection sells out for $53,000. 204,642 plots of virtual land. Ethereum-powered. Modeled after Africa's real geography. The continent now exists in two dimensions simultaneously.</div>
-        <div class="timeline-detail">Launch: Oct 12-15, 2021. NFT: Norman Catherine (career since 1969, MoMA, Brooklyn Museum). Proceeds donated to Hartbeespoort Animal Welfare Society.</div>
+        <div class="timeline-title">The Continent Goes Digital</div>
+        <div class="timeline-desc">October 2021. SingularityU South Africa Summit. Africa's first metaverse launches. Norman Catherine's debut NFTs sell out for $53,000. Proceeds go to the Hartbeespoort Animal Welfare Society. Yes, you read that correctly. The man launched a metaverse, sold digital art from one of Africa's most legendary artists, and donated a portion of the profits to an animal shelter. This is either a saint or a supervillain and at this point the distinction is academic.</div>
+        <div class="timeline-detail">NFT: Norman Catherine, career since 1969. Works in MoMA, Brooklyn Museum. First ever NFT collection. Africarare debut. 204,642 plots of land. Donations to Hartbeespoort Animal Welfare.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: UBUNTULAND</div>
-        <div class="timeline-title">The Land Sale</div>
-        <div class="timeline-desc">February 28, 2022. Sandton. MTN purchases 144 plots. M&C Saatchi Abel opens a virtual office. Boity builds a village with 10,000 planned avatars. The $UBUNTU token goes live. Subject has created a functioning economy inside a reality he designed. Analysts project $40 billion impact on the real African economy within a decade.</div>
+        <div class="timeline-title">The Land Rush</div>
+        <div class="timeline-desc">February 28, 2022. Sandton. MTN Group, Africa's largest telecom, purchases 144 plots of virtual real estate. M&C Saatchi Abel opens a virtual office. Boity announces a 10,000 avatar village. The $UBUNTU token goes live. Subject has created a functioning economy inside a reality he designed, modeled on Africa's real geography, and Africa's largest companies are lining up to move in. It's like if someone built a second Africa inside a computer and then convinced the real Africa's biggest companies that the fake one was actually more real. Which, if you think about it, is exactly what he did.</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: UBU</div>
-        <div class="timeline-title">The Evolution</div>
-        <div class="timeline-desc">15 months of silent rebuilding. Africarare rebrands as UBU. Entirely proprietary V3 platform. AI-powered. Two pillars: UbuLand (metaverse experiences) and UbuGames (blockchain esports). AI Builder: create games by describing your vision. No coding required. 38,988 wallets connected. Subject is no longer building a metaverse. He is building the operating system for Africa's digital future.</div>
-        <div class="timeline-detail">Games live: The Last Hodler, Am I the Asshole?, Zanzibar Zipline. 14,195 active players. Gasless transactions. Smart wallets via email/social login.</div>
+        <div class="timeline-title">The Evolution Nobody Saw Coming (Except Him)</div>
+        <div class="timeline-desc">15 months of silent rebuilding. Africarare rebrands as UBU. Named after Ubuntu: "I am because we are." Entirely proprietary V3 platform. AI-powered. AI Builder: create games by describing your vision. No coding required. 38,988 wallets. 13,500 smart wallets via email login. Gasless transactions. He made Web3 accessible to people who don't know what Web3 is. That's not a product feature. That's a political statement disguised as a UX decision. He made the future free to enter. Who does that?</div>
       </div>
       <div class="timeline-item">
         <div class="timeline-op">OPERATION: MASS UPLOAD</div>
-        <div class="timeline-title">UNISA Partnership</div>
-        <div class="timeline-desc">Subject partners with the University of South Africa for groundbreaking digital twin events. Education delivered through the metaverse. "Collaborating with UNISA to deliver these virtual events showcases the tremendous potential that exponential technologies have to empower African learners." He is now inside the education system. The pipeline is operational. Containment is no longer feasible.</div>
+        <div class="timeline-title">He's Inside the University Now</div>
+        <div class="timeline-desc">UNISA partnership. Digital twin events. Metaverse education. Subject is now inside the education system of Africa's largest university. The pipeline from "curious student" to "exponential thinker" to "metaverse citizen" is now operational. This is the play. This was always the play. Everything before this was infrastructure. The keynotes were marketing. The metaverse was the product. The university partnership is the distribution channel. Subject Mann did not build a tech company. He built an educational pipeline with a metaverse attached, and it has taken us 18 months to realize what we were looking at.</div>
+        <div class="analyst-note">I just realized he built exactly what Singularity University does but for the entire African continent but accessible to everyone and free to enter. I need to sit down. I am already sitting down. I need to lie down. <span class="analyst-sig">— Agent Smith (final report)</span></div>
       </div>
     </div>
   </section>
@@ -793,12 +777,18 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <p class="footer-line">This briefing was compiled by Zion Intelligence Directorate, Sector 7G</p>
-    <p class="footer-line">Lead Analyst: Agent Smith (resigned after reading the psychological profile)</p>
-    <p class="footer-line">Reviewing Agent: The Oracle (confirmed Subject's trajectory, refused to elaborate)</p>
-    <p class="footer-line" style="margin-top:1.5rem;">If you are reading this, it is already too late.</p>
+    <p class="footer-line">Lead Analyst: Agent Smith (transfer approved, effective immediately)</p>
+    <p class="footer-line">Junior Analyst: Agent Chen (has updated her LinkedIn bio to "exponential thinker")</p>
+    <p class="footer-line">Field Agent: Agent Torres (sends Christmas cards to Mann Made, currently owns 12 plots in Ubuntuland)</p>
+    <p class="footer-line">Former Agent: Rodriguez (resigned, started a blockchain startup, appears to be doing well actually)</p>
+    <p class="footer-line">Staff Psychologist: Dr. Naidoo (now works at Singularity University, did not give two weeks notice)</p>
+    <p class="footer-line" style="margin-top:2rem;">If you are reading this, it is already too late.</p>
     <p class="footer-line">Mic Mann has seen the code. He has always seen the code.</p>
+    <p class="footer-line">And he's too polite to mention it.</p>
     <p class="footer-line" style="margin-top:2rem;color:var(--text-dim);opacity:0.4;">He's not the one because he was chosen. He's the one because he chose himself.</p>
     <p class="footer-line" style="color:var(--text-dim);opacity:0.4;">And then he chose Africa.</p>
+    <p class="footer-line" style="color:var(--text-dim);opacity:0.4;">And then Africa chose him back.</p>
+    <p class="footer-line" style="color:var(--text-dim);opacity:0.3;margin-top:1.5rem;font-size:0.6rem;">P.S. If anyone from Mann Made is hiring, several members of this investigation team are available.</p>
     <p class="footer-end">// END TRANSMISSION //</p>
   </footer>
 
@@ -806,75 +796,100 @@
 
 <script>
 // ===== MATRIX RAIN =====
-(function(){const c=document.getElementById('matrix-rain'),x=c.getContext('2d');let w,h,cols,drops;const chars='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789MICMANNUBUAFRICARARE';function resize(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);drops=Array(cols).fill(1)}function draw(){x.fillStyle='rgba(10,10,10,0.05)';x.fillRect(0,0,w,h);x.fillStyle='#00ff41';x.font='14px monospace';for(let i=0;i<cols;i++){const ch=chars[Math.floor(Math.random()*chars.length)];x.fillText(ch,i*18,drops[i]*18);if(drops[i]*18>h&&Math.random()>0.975)drops[i]=0;drops[i]++}requestAnimationFrame(draw)}resize();addEventListener('resize',resize);draw()})();
+(function(){const c=document.getElementById('matrix-rain'),x=c.getContext('2d');let w,h,cols,drops;const chars='アイウエオカキクケコサシスセソ0123456789MICMANNUBUUBUNTUFUTUREPROOF';function resize(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/18);drops=Array(cols).fill(1)}function draw(){x.fillStyle='rgba(10,10,10,0.05)';x.fillRect(0,0,w,h);x.fillStyle='#00ff41';x.font='14px monospace';for(let i=0;i<cols;i++){const ch=chars[Math.floor(Math.random()*chars.length)];x.fillText(ch,i*18,drops[i]*18);if(drops[i]*18>h&&Math.random()>0.975)drops[i]=0;drops[i]++}requestAnimationFrame(draw)}resize();addEventListener('resize',resize);draw()})();
 
-// ===== ENTER =====
 function enterSite(){document.getElementById('splash').classList.add('hidden');document.getElementById('mainContent').classList.add('visible');document.getElementById('classBar').classList.add('visible');document.getElementById('liveTracker').classList.add('visible');typeSubtitle();startCounter();initReveal()}
 
-// ===== TYPING =====
-function typeSubtitle(){const t='Zion Intelligence Report #ZIR-2026-MANN: Subject has demonstrated unprecedented ability to move between the real world and the digital world at will. Trained in scriptwriting and film production. Built Africa\'s first metaverse. Imported Singularity University to the continent. Recruited MTN, UNISA, Norman Catherine, and Boity into his constructed reality. 204,642 plots of virtual land. 38,988 connected wallets. 19 years of game development. No known containment protocol has proven effective. Psychological profile enclosed. Recommend immediate elevation to Omega classification.';const el=document.getElementById('heroSubtitle');let i=0;function type(){if(i<t.length){el.textContent=t.substring(0,i+1);i++;setTimeout(type,14)}}type()}
+function typeSubtitle(){const t='Zion Intelligence Report #ZIR-2026-MANN: Subject has demonstrated unprecedented ability to move between the real world and the digital world at will. Trained in scriptwriting and film at AFDA. Built Africa\'s first metaverse. Imported Singularity University. Recruited MTN, UNISA, Norman Catherine, and Boity into his constructed reality. 204,642 plots of virtual land. 38,988 connected wallets. 19 years of game development nobody noticed. Three brothers, one vision, zero weaknesses identified. Five agents reassigned. One psychologist lost. Budget overrun 400%. Recommend immediate elevation to Omega classification and honestly maybe just giving him whatever he wants because we cannot stop him.';const el=document.getElementById('heroSubtitle');let i=0;function type(){if(i<t.length){el.textContent=t.substring(0,i+1);i++;setTimeout(type,12)}}type()}
 
-// ===== COUNTER =====
-function startCounter(){const el=document.getElementById('realityCount');let c=0;setInterval(()=>{c+=Math.floor(Math.random()*5)+1;el.textContent=c.toLocaleString()},1500)}
+function startCounter(){const el=document.getElementById('realityCount');let c=0;setInterval(()=>{c+=Math.floor(Math.random()*5)+1;el.textContent=c.toLocaleString()},1200)}
 
-// ===== REVEAL =====
-function initReveal(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.stat-value[data-count]').forEach(el=>animateCount(el,parseInt(el.dataset.count)));e.target.querySelectorAll('.threat-bar-fill[data-width]').forEach(el=>{setTimeout(()=>{el.style.width=el.dataset.width+'%'},300)});e.target.querySelectorAll('.psych-bar-fill[data-width]').forEach(el=>{setTimeout(()=>{el.style.width=el.dataset.width+'%'},500)})}})},{threshold:0.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))}
+function initReveal(){const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.stat-value[data-count]').forEach(el=>animateCount(el,parseInt(el.dataset.count)));e.target.querySelectorAll('.threat-bar-fill[data-width]').forEach(el=>{setTimeout(()=>{el.style.width=Math.min(parseInt(el.dataset.width),100)+'%'},300)});e.target.querySelectorAll('.psych-bar-fill[data-width]').forEach(el=>{setTimeout(()=>{el.style.width=el.dataset.width+'%'},500)})}})},{threshold:0.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el))}
 
-function animateCount(el,target){let cur=0;const step=Math.max(1,Math.ceil(target/80));const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv)}el.textContent=cur>=1000?cur.toLocaleString()+(target>999?'+':''):cur+'+'},25)}
+function animateCount(el,target){let cur=0;const step=Math.max(1,Math.ceil(target/80));const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv)}el.textContent=cur>=1000?cur.toLocaleString()+'+':cur+'+'},25)}
 
 // ===== TERMINAL =====
 const tInput=document.getElementById('terminalInput'),tBody=document.getElementById('terminalBody');
 tInput.addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value.trim()){runDiag(this.value.trim());this.value=''}});
 function addLine(text,cls,delay){return new Promise(r=>{setTimeout(()=>{const d=document.createElement('div');d.className='terminal-line';d.innerHTML='<span class="'+cls+'">'+text+'</span>';tBody.insertBefore(d,document.getElementById('terminalInputRow'));tBody.scrollTop=tBody.scrollHeight;r()},delay)})}
 async function runDiag(name){const row=document.getElementById('terminalInputRow');row.style.display='none';
-await addLine('> scan --subject "'+name+'" --depth full --mann-proximity true','prompt',0);
-await addLine('Initializing deep reality scan for: '+name.toUpperCase()+'...','output',500);
-await addLine('[####----] 23% ... Checking simulation layer...','output',1000);
-await addLine('[########----] 47% ... Matrix signature detected','warning',1600);
-await addLine('[############----] 68% ... Cross-referencing with Mic Mann proximity index','warning',2200);
-await addLine('[################--] 89% ... Psychological profile loaded','warning',2800);
-await addLine('[##################] 100% ... Scan complete','success',3400);
+await addLine('> scan --subject "'+name+'" --depth full --mann-proximity true --therapy-mode standby','prompt',0);
+await addLine('Initializing deep reality scan for: '+name.toUpperCase()+'...','output',400);
+await addLine('[##------] 12% ... Locating subject in simulation...','output',800);
+await addLine('[####----] 31% ... Oh no.','warning',1300);
+await addLine('[######--] 47% ... Matrix signature detected. Strong one.','warning',1800);
+await addLine('[########--] 61% ... Cross-referencing with Mic Mann proximity index...','warning',2300);
+await addLine('[##########--] 78% ... This is bad.','error',2800);
+await addLine('[############] 100% ... Scan complete. I\'m sorry.','success',3300);
 await addLine('','output',3600);
 await addLine('=== RESULTS FOR: '+name.toUpperCase()+' ===','success',3800);
-await addLine('Matrix Signature: DETECTED','error',4100);
-await addLine('Simulation Layer: 7 (of unknown total)','warning',4400);
-await addLine('Reality Confidence Score: 11.3%','error',4700);
-await addLine('','output',5000);
-await addLine('MANN PROXIMITY ANALYSIS:','success',5200);
-await addLine('Distance from Mic Mann: '+Math.floor(Math.random()*3+2)+' degrees of separation','warning',5500);
-await addLine('Exposure to Mann-built reality: CONFIRMED','error',5800);
-await addLine('You are currently reading a document about him.','error',6100);
-await addLine('Which means you are already inside his influence radius.','error',6400);
-await addLine('','output',6700);
-await addLine('PSYCHOLOGICAL STATE: You are experiencing a mixture of','warning',7000);
-await addLine('amusement and mild existential discomfort. This is normal.','warning',7300);
-await addLine('','output',7600);
-await addLine('RECOMMENDATION: Contact Mic Mann for extraction.','success',7900);
-await addLine('Or accept that the simulation he is building','success',8200);
-await addLine('might be better than the one you are currently in.','success',8500);
-await addLine('','output',8800);
-await addLine('playubu.ai // The exit is also an entrance.','success',9100);
-setTimeout(()=>{row.style.display='flex';tInput.focus()},9400)}
+await addLine('','output',4000);
+await addLine('Matrix Signature: DETECTED (and it\'s a big one)','error',4200);
+await addLine('Simulation Layer: 7 (of at least 12, possibly more)','warning',4500);
+await addLine('Reality Confidence Score: 8.7%','error',4800);
+await addLine('Current Status: Definitely in a simulation','error',5100);
+await addLine('','output',5400);
+await addLine('MANN PROXIMITY ANALYSIS:','success',5600);
+await addLine('You are reading a document about Mic Mann.','warning',5900);
+await addLine('This means you are already inside his influence radius.','warning',6200);
+await addLine('You have been inside his influence radius since you','warning',6500);
+await addLine('clicked "TAKE THE RED PILL" approximately '+Math.floor((Date.now()-window._enterTime)/60000)+' minutes ago.','warning',6800);
+await addLine('','output',7100);
+await addLine('SYMPTOMS YOU MAY ALREADY BE EXPERIENCING:','error',7300);
+await addLine('  - Sudden interest in exponential technologies','output',7500);
+await addLine('  - Desire to "futureproof" things','output',7700);
+await addLine('  - Vague sense that Sandton is important','output',7900);
+await addLine('  - Urge to buy virtual real estate','output',8100);
+await addLine('  - Questioning the nature of reality','output',8300);
+await addLine('  - Wanting to start a podcast','output',8500);
+await addLine('','output',8700);
+await addLine('TREATMENT: None available.','error',8900);
+await addLine('PROGNOSIS: You will be fine. Better than fine, actually.','success',9200);
+await addLine('People who enter Mic Mann\'s influence radius tend to','success',9500);
+await addLine('become more ambitious, more optimistic, and significantly','success',9800);
+await addLine('more likely to use the word "exponential" in casual conversation.','success',10100);
+await addLine('','output',10400);
+await addLine('RECOMMENDATION: Accept it. Visit playubu.ai.','success',10600);
+await addLine('Resistance is futile and also unnecessary because','success',10900);
+await addLine('honestly the future he\'s building sounds pretty great.','success',11200);
+setTimeout(()=>{row.style.display='flex';tInput.focus()},11500)}
 
 // ===== CONTAIN =====
-let cAttempts=0;const cMsgs=['CONTAINMENT FAILED. Subject has already transcended this protocol.','CONTAINMENT FAILED. Subject predicted this attempt in a 2019 Mail & Guardian article.','CONTAINMENT FAILED. Your firewall has been converted into a metaverse. MTN has purchased 144 plots inside it.','CONTAINMENT FAILED. Subject\'s brother units Shayne and Kevin have flanked your position.','CONTAINMENT IMPOSSIBLE. Subject has rewritten the containment protocol itself. The code now reads: #futureproofAfrica.'];
-function attemptContain(){const btn=document.getElementById('containBtn'),res=document.getElementById('containResult');if(cAttempts>=cMsgs.length)return;btn.textContent='PROCESSING...';btn.disabled=true;setTimeout(()=>{res.innerHTML=cMsgs[cAttempts];res.classList.add('visible');cAttempts++;if(cAttempts>=cMsgs.length){btn.textContent='ALL PROTOCOLS EXHAUSTED';btn.classList.add('failed')}else{btn.textContent='ATTEMPT TO CONTAIN (ATTEMPT '+(cAttempts+1)+')';btn.disabled=false}},1500)}
+let cAttempts=0;const cMsgs=[
+'CONTAINMENT FAILED. Subject has already transcended this protocol. Also he retweeted our classified memo somehow.',
+'CONTAINMENT FAILED. Subject predicted this exact attempt in a 2019 Mail & Guardian article. Page 3, paragraph 4. We checked. He was right.',
+'CONTAINMENT FAILED. Your firewall has been converted into an immersive metaverse experience. MTN has purchased 144 plots inside it. M&C Saatchi Abel is already setting up an office.',
+'CONTAINMENT FAILED. Subject\'s brother units Shayne and Kevin have flanked your position. They are offering you a "seamless event management process from end to end." It sounds genuinely lovely.',
+'CONTAINMENT FAILED. Subject has rebuilt your containment facility inside UBU V3 and is now charging admission. 14,195 people are already playing inside it. One of them is Agent Torres.',
+'CONTAINMENT IMPOSSIBLE. Subject has donated the containment protocol to the Hartbeespoort Animal Welfare Society. It is now a virtual dog park. The dogs seem happy. We have no further options.',
+];
+function attemptContain(){const btn=document.getElementById('containBtn'),res=document.getElementById('containResult');if(cAttempts>=cMsgs.length)return;btn.textContent='PROCESSING...';btn.disabled=true;setTimeout(()=>{res.innerHTML=cMsgs[cAttempts];res.classList.add('visible');cAttempts++;if(cAttempts>=cMsgs.length){btn.textContent='ALL PROTOCOLS EXHAUSTED // AGENT SMITH HAS LEFT THE BUILDING';btn.classList.add('failed')}else{btn.textContent='ATTEMPT TO CONTAIN (ATTEMPT '+(cAttempts+1)+' OF 6)';btn.disabled=false}},1500)}
 
 // ===== HERO CLICK =====
-let hClicks=0;function heroClick(){hClicks++;if(hClicks>=5){hClicks=0;const o=document.getElementById('spoonOverlay');o.classList.add('active');document.getElementById('heroTitle').classList.add('glitch-active');setTimeout(()=>{o.classList.remove('active');document.getElementById('heroTitle').classList.remove('glitch-active')},2500)}else{document.getElementById('heroTitle').classList.add('glitch-active');setTimeout(()=>document.getElementById('heroTitle').classList.remove('glitch-active'),300)}}
+let hClicks=0;function heroClick(){hClicks++;if(hClicks>=5){hClicks=0;const o=document.getElementById('spoonOverlay');o.classList.add('active');document.getElementById('heroTitle').classList.add('glitch-active');setTimeout(()=>{o.classList.remove('active');document.getElementById('heroTitle').classList.remove('glitch-active')},3000)}else{document.getElementById('heroTitle').classList.add('glitch-active');setTimeout(()=>document.getElementById('heroTitle').classList.remove('glitch-active'),300)}}
 
 // ===== KONAMI =====
 const kSeq=[38,38,40,40,37,39,37,39,66,65];let kIdx=0;
 document.addEventListener('keydown',function(e){if(e.keyCode===kSeq[kIdx]){kIdx++;if(kIdx===kSeq.length){activateKonami();kIdx=0}}else{kIdx=0}});
-function activateKonami(){const o=document.getElementById('konamiOverlay');o.classList.add('active');const c=document.getElementById('konami-rain'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=Math.floor(c.width/18),drops=Array(cols).fill(1),chars='MICMANNFREEDOMUBUFUTUREPROOF01';function draw(){x.fillStyle='rgba(0,0,0,0.05)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#00ff41';x.font='16px monospace';for(let i=0;i<cols;i++){x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);if(drops[i]*18>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}if(o.classList.contains('active'))requestAnimationFrame(draw)}draw()}
+function activateKonami(){const o=document.getElementById('konamiOverlay');o.classList.add('active');const c=document.getElementById('konami-rain'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=Math.floor(c.width/18),drops=Array(cols).fill(1),chars='MICMANNISTHEONE01UBUFREEDOM';function draw(){x.fillStyle='rgba(0,0,0,0.05)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#00ff41';x.font='16px monospace';for(let i=0;i<cols;i++){x.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);if(drops[i]*18>c.height&&Math.random()>0.975)drops[i]=0;drops[i]++}if(o.classList.contains('active'))requestAnimationFrame(draw)}draw()}
 function closeKonami(){document.getElementById('konamiOverlay').classList.remove('active')}
 
-// ===== CONSOLE EASTER EGGS =====
+// ===== REDACTED CLICK =====
+document.querySelectorAll('.redacted').forEach(el=>{el.addEventListener('click',function(){this.classList.toggle('revealed')})});
+
+// ===== RECORD ENTER TIME =====
+window._enterTime=Date.now();
+function enterSiteOrig(){}
+const origEnter=enterSite;
+enterSite=function(){window._enterTime=Date.now();origEnter()};
+
+// ===== CONSOLE =====
 console.log('%c Wake up, Neo...','color:#00ff41;font-size:20px;font-family:monospace');
 console.log('%c Mic Mann is waiting for you.','color:#00ff41;font-size:14px;font-family:monospace');
-console.log('%c He has been building worlds since before you knew worlds could be built.','color:#00ff41;font-size:12px;font-family:monospace');
+console.log('%c He has been waiting for 25 years. He is very patient.','color:#00ff41;font-size:12px;font-family:monospace');
 console.log('%c Follow the white rabbit to: playubu.ai','color:#00ff41;font-size:12px;font-family:monospace');
-console.log('%c #futureproofAfrica','color:#00ff41;font-size:16px;font-weight:bold;font-family:monospace');
+console.log('%c ','color:#00ff41;font-size:10px;font-family:monospace');
+console.log('%c P.S. If you are a Zion Intelligence analyst reading this console for evidence, please know that Agent Chen says hi and wants her stapler back.','color:#ffab00;font-size:10px;font-family:monospace');
 </script>
 
 </body>
